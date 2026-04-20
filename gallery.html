@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Memories 💖</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.gallery {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    aspect-ratio: 9 / 16;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 20px;
+    background: black;
+}
+
+.slide-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.2s;
+}
+.slide-container.active { opacity: 1; }
+
+.bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(20px) brightness(0.6);
+}
+
+.main {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.caption {
+    position: absolute;
+    bottom: 15px;
+    left: 10px;
+    right: 10px;
+    color: white;
+    background: rgba(0,0,0,0.4);
+    padding: 8px;
+    border-radius: 10px;
+}
+
+/* BIG HEART */
+.big-heart {
+    position: absolute;
+    font-size: 80px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    animation: pop 0.6s forwards;
+}
+
+@keyframes pop {
+    0% {transform:translate(-50%,-50%) scale(0); opacity:0;}
+    50% {transform:translate(-50%,-50%) scale(1.3); opacity:1;}
+    100% {transform:translate(-50%,-50%) scale(1); opacity:0;}
+}
+
+/* SMALL HEARTS */
+.heart {
+    position: absolute;
+    animation: float 2s forwards;
+}
+
+@keyframes float {
+    0% {opacity:1;}
+    100% {transform:translateY(-150px); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+<div class="header">Memories 💕</div>
+
+<div class="content">
+
+<div class="gallery" id="gallery">
+
+<div class="slide-container active">
+<img src="image1.jpg" class="bg">
+<img src="image1.jpg" class="main">
+<div class="caption">My favorite smile 💖</div>
+</div>
+
+<div class="slide-container">
+<img src="image2.jpg" class="bg">
+<img src="image2.jpg" class="main">
+<div class="caption">Every moment matters 💕</div>
+</div>
+
+<div class="slide-container">
+<img src="image3.jpg" class="bg">
+<img src="image3.jpg" class="main">
+<div class="caption">You mean everything ❤️</div>
+</div>
+
+</div>
+
+<button onclick="next()">Final Surprise 🎁</button>
+
+</div>
+</div>
+
+<script>
+let i=0;
+let slides=document.querySelectorAll(".slide-container");
+
+setInterval(()=>{
+slides[i].classList.remove("active");
+i=(i+1)%slides.length;
+slides[i].classList.add("active");
+},3000);
+
+/* DOUBLE TAP */
+let lastTap=0;
+
+gallery.addEventListener("click", function(e){
+let now=new Date().getTime();
+
+if(now-lastTap<300){
+showHeart();
+burst(e);
+}
+lastTap=now;
+});
+
+function showHeart(){
+let h=document.createElement("div");
+h.className="big-heart";
+h.innerText="❤️";
+gallery.appendChild(h);
+setTimeout(()=>h.remove(),600);
+}
+
+function burst(e){
+for(let j=0;j<6;j++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerText="💖";
+h.style.left=e.clientX+"px";
+h.style.top=e.clientY+"px";
+gallery.appendChild(h);
+setTimeout(()=>h.remove(),2000);
+}
+}
+
+function next(){
+window.location.href="surprise.html";
+}
+</script>
+
+</body>
+</html>

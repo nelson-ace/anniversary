@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Love Vault 💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+<div class="header">Love Vault 💖</div>
+
+<div class="content">
+
+<div id="loginBox">
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p id="status"></p>
+</div>
+
+<div id="dashboard" style="display:none;">
+    <h3 id="welcome"></h3>
+
+    <div class="slideshow">
+        <img src="image1.jpg" class="slide active">
+        <img src="image2.jpg" class="slide">
+        <img src="image3.jpg" class="slide">
+    </div>
+
+    <p id="caption"></p>
+
+    <textarea id="message"></textarea>
+
+    <button onclick="saveMessage()">Save</button>
+    <button onclick="loadMessage()">Load</button>
+    <button onclick="showLove()">💖 Message</button>
+</div>
+
+</div>
+
+<div class="navbar">
+    <button onclick="openVideo()">🎥 Video</button>
+    <button onclick="openGallery()">🖼️ Gallery</button>
+    <button onclick="toggleMusic()">🎵 Music</button>
+</div>
+
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<script src="script.js"></script>
+
+</body>
+</html>

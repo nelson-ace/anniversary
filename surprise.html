@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For You 💖</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:black;color:white;text-align:center;}
+</style>
+</head>
+<body>
+
+<h1 id="text"></h1>
+<h2>I LOVE YOU ❤️</h2>
+
+<script>
+let msg="No matter the distance... you are always in my heart 💕";
+let i=0;
+
+function type(){
+if(i<msg.length){
+text.innerHTML+=msg[i++];
+setTimeout(type,50);
+}}
+type();
+</script>
+
+</body>
+</html>
